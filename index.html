@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Binary Tree — Number Guessing Game</title>
+  <meta name="description" content="An interactive binary tree simulation that guesses your number (1–10) through a series of Yes/No questions, with animated tree traversal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ─── Floating Particles Background ─── -->
+  <div id="particles"></div>
+
+  <!-- ─── Header ─── -->
+  <header id="header">
+    <h1>🌳 Dynamic Binary Tree</h1>
+    <p class="subtitle">Think of a number between <span class="highlight">1</span> and <span class="highlight">10</span>. I'll guess it!</p>
+  </header>
+
+  <!-- ─── Main Layout ─── -->
+  <main id="main">
+    <!-- Tree Canvas -->
+    <section id="tree-section">
+      <canvas id="treeCanvas"></canvas>
+    </section>
+
+    <!-- Question / Result Panel -->
+    <section id="panel-section">
+      <!-- Question Card -->
+      <div id="question-card" class="glass-card">
+        <div class="step-badge" id="step-badge">Step 1</div>
+        <h2 id="question-text">Loading…</h2>
+        <div class="remaining" id="remaining-numbers">
+          <span class="remaining-label">Possible numbers:</span>
+          <div id="number-chips"></div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-yes" class="btn btn-yes" onclick="answerYes()">
+            <span class="btn-icon">✓</span> YES
+          </button>
+          <button id="btn-no" class="btn btn-no" onclick="answerNo()">
+            <span class="btn-icon">✕</span> NO
+          </button>
+        </div>
+      </div>
+
+      <!-- Result Card (hidden initially) -->
+      <div id="result-card" class="glass-card hidden">
+        <div class="result-emoji" id="result-emoji">🎉</div>
+        <h2 id="result-text">Your number is <span id="result-number">?</span>!</h2>
+        <p class="result-sub">The binary tree found it.</p>
+        <button class="btn btn-restart" onclick="restartGame()">
+          <span class="btn-icon">↻</span> Play Again
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ─── Legend ─── -->
+  <footer id="legend">
+    <div class="legend-item"><span class="legend-dot dot-active"></span> Current Node</div>
+    <div class="legend-item"><span class="legend-dot dot-visited"></span> Visited Path</div>
+    <div class="legend-item"><span class="legend-dot dot-pruned"></span> Pruned Branch</div>
+    <div class="legend-item"><span class="legend-dot dot-default"></span> Unexplored</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
